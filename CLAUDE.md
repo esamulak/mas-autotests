@@ -1,49 +1,69 @@
-# MAS - Requirements
+# mas-autotests
 
-# Introduction
+## What it is
 
-Modular Automotive System (MAS) is a remote vehicle diagnostics service that informs drivers, fleets and workshops about vehicle faults as soon as they occur. Each fault is translated into a clear description, rated by urgency and kept in the vehicle's service history, so problems are fixed before they become breakdowns. This shortens vehicle downtime, lowers repair costs and gives the manufacturer insight into recurring faults across vehicle models.
+Automated E2E tests for the MAS application.
 
-# Version history
+## Tech stack
 
-| Version | Description |
-| --- | --- |
-| 1.0.0 | Initial version: introduction, stakeholders and functional requirements structure for remote DTC diagnostics. |
+- Java
+- Gradle
+- Cucumber
+- JUnit Platform
+- PicoContainer
+- REST Assured
+- WireMock
+- Awaitility
+- AssertJ
+- Jackson
 
-# Stakeholders
+## Project structure
 
-| Stakeholder | Description |
-| --- | --- |
-| Diagnostic Engineer | A person who maintains the catalog of fault codes, their descriptions and urgency levels. Analyzes fault trends across vehicle models to support quality improvements. |
+```
+docs/                                         # business requirements
+src/test/resources/requirements/
+├── functional/<domain>/                      # feature files per domain
+└── technical/                                # technical requirements
+src/test/java/pl/es8it/mas/autotests/
+├── common/                                   # code shared by all domains
+└── <domain>/                                 # steps, hooks, client, config, context of a domain
+```
 
-# Functional Requirements
+## Code style
 
-## Diagnostic Engineer
+- Write feature files in short, plain business language.
+- Never put technical details or configurable values in feature files.
+- Use one step sentence per meaning; one step does one thing.
+- Do not write comments in code, except `// TODO:`.
+- Do not concatenate strings with `+`.
+- Do not hard-code values that a contract or configuration provides.
+- Keep shared code in `common`, domain code in its domain package.
+- Prefer the simplest solution that works.
 
-### Vehicle Diagnostics
+## Key commands
 
-#### Vision
+```bash
+./gradlew build
+```
 
-| **Problem** | Diagnostic Engineers cannot diagnose a vehicle remotely and must wait until it physically arrives at a workshop to check its faults. |
-| --- | --- |
-| **Impact** | Drivers and workshops get unclear fault information, causing unnecessary service visits or ignored critical faults. |
-| **Solution** | A central catalog where diagnostic engineers define each fault's description, urgency and recommended action for every vehicle model. |
-| **Benefits** | Consistent, clear fault messages for every customer, faster reaction to quality issues and lower warranty and repair costs. |
+## Workflow
 
-#### User stories
+Stop only where a step says so; otherwise continue automatically.
 
-##### US-0001
+1. Update the requirements in `docs/`.
+2. Propose commit; after approval, run steps 3–5 automatically.
+3. Mirror each `docs/` domain as a one-word folder in `functional/`.
+4. Add a feature file per user story; avoid near-duplicate steps.
+5. Propose amending step 2 commit; after approval, ask to continue.
+6. Ensure a Suite in `pl.es8it.mas.autotests` runs all features.
+7. Stub steps with `PendingException("Pending implementation")`, otherwise `// TODO: Pending implementation`.
+8. Ensure `./gradlew compileTestJava` passes.
+9. Propose a commit message and wait for approval.
+10. Add every repeating pattern to this file.
 
-AS A Diagnostic Engineer,
+## Git
 
-I WANT the ignition status to update automatically,
+- Never commit without an approved commit message.
+- Never push.
 
-SO THAT I always see its current state.
-
-##### US-0002
-
-AS A Diagnostic Engineer,
-
-I WANT to see a vehicle's ignition status remotely,
-
-SO THAT I know if it is ready for diagnosis.
+## Do not touch
