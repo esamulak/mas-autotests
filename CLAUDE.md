@@ -58,8 +58,10 @@ Stop only where a step says so; otherwise continue automatically.
 6. Ensure a Suite in `pl.es8it.mas.autotests` runs all features.
 7. Stub steps with `PendingException("Pending implementation")`, otherwise `// TODO: Pending implementation`.
 8. Ensure `./gradlew compileTestJava` passes.
-9. Propose a commit message and wait for approval.
-10. Add every repeating pattern to this file.
+9. Propose a commit message; after approval, ask to continue.
+10. Implement the next UC from the feature files.
+11. Propose commit; after approval, repeat 10 until all UCs done.
+12. Add every repeating pattern to this file.
 
 ## Git
 
