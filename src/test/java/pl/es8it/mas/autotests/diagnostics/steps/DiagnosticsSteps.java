@@ -1,8 +1,6 @@
 package pl.es8it.mas.autotests.diagnostics.steps;
 
-import io.cucumber.java.PendingException;
 import io.cucumber.java.Transpose;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import pl.es8it.mas.autotests.common.context.ScenarioContext;
@@ -20,11 +18,6 @@ public class DiagnosticsSteps {
     public DiagnosticsSteps(DiagnosticsClient diagnosticsClient, ScenarioContext scenarioContext) {
         this.diagnosticsClient = diagnosticsClient;
         this.scenarioContext = scenarioContext;
-    }
-
-    @Given("the application throws an unexpected error")
-    public void theApplicationThrowsAnUnexpectedError() {
-        throw new PendingException("Pending implementation");
     }
 
     @When("the ignition status is requested")

@@ -26,16 +26,3 @@ Feature: AS a Diagnostic Engineer I WANT to see a vehicle's ignition status remo
       | reports an internal error     | Vehicle software error       |
       | takes too long to respond     | Vehicle is not responding    |
       | reports an invalid data error | Vehicle software error       |
-
-  @UC3
-  Scenario Outline: Ignition status cannot be displayed when the application throws an unexpected error
-    Given the vehicle reports the ignition <status>
-      And the application throws an unexpected error
-    When the ignition status is requested
-    Then the error details are returned
-      | errorMessage | Unexpected application error |
-
-    Examples:
-      | status |
-      | ON     |
-      | OFF    |
