@@ -26,7 +26,7 @@ public class VehicleSteps {
 
     @Given("the vehicle is not connected")
     public void theVehicleIsNotConnected() {
-        throw new PendingException("Pending implementation");
+        vehicleSimulator.disconnect();
     }
 
     @Given("the vehicle reports an internal error")
