@@ -4,6 +4,9 @@ import com.rabbitmq.client.AMQP;
 import com.rabbitmq.client.Channel;
 import com.rabbitmq.client.Connection;
 import com.rabbitmq.client.ConnectionFactory;
+import pl.es8it.mas.contract.vehicle.VehicleMessageTypes;
+import pl.es8it.mas.contract.vehicle.dto.VehicleErrorDTO;
+import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionDTO;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -17,6 +20,7 @@ import static pl.es8it.mas.autotests.common.config.EnvironmentConfiguration.Vari
 import static pl.es8it.mas.autotests.common.config.EnvironmentConfiguration.Variable.RABBITMQ_USERNAME;
 import static pl.es8it.mas.autotests.common.config.EnvironmentConfiguration.getInt;
 import static pl.es8it.mas.autotests.common.config.EnvironmentConfiguration.getString;
+import static pl.es8it.mas.autotests.common.mapper.JsonMapper.toJson;
 import static pl.es8it.mas.contract.vehicle.VehicleTopics.EXCHANGE;
 import static pl.es8it.mas.contract.vehicle.VehicleTopics.IGNITION_REQUEST;
 import static pl.es8it.mas.contract.vehicle.VehicleTopics.IGNITION_RESPONSE;
@@ -50,21 +54,31 @@ public class VehicleSimulator {
         }
     }
 
-    public void respondToIgnitionRequests(String type, String body) {
-        respondToIgnitionRequestsWithDelay(Duration.ZERO, type, body);
+    public void reportIgnition(VehicleIgnitionDTO ignition) {
+        reportIgnitionWithDelay(Duration.ZERO, ignition);
     }
 
-    public void respondToIgnitionRequestsWithDelay(Duration delay, String type, String body) {
+    public void reportIgnitionWithDelay(Duration delay, VehicleIgnitionDTO ignition) {
+        setIgnitionResponse(delay, VehicleMessageTypes.IGNITION, toJson(ignition));
+    }
+
+    public void reportError(VehicleErrorDTO error) {
+        setIgnitionResponse(Duration.ZERO, VehicleMessageTypes.ERROR, toJson(error));
+    }
+
+    private void setIgnitionResponse(Duration delay, String type, String body) {
+        disconnect();
         var properties = new AMQP.BasicProperties.Builder()
                 .type(type)
                 .build();
         try {
-            channel = connection.createChannel();
-            var queue = channel.queueDeclare().getQueue();
-            channel.queueBind(queue, EXCHANGE, IGNITION_REQUEST);
-            channel.basicConsume(queue, true, (consumerTag, request) -> {
+            var subscription = connection.createChannel();
+            channel = subscription;
+            var queue = subscription.queueDeclare().getQueue();
+            subscription.queueBind(queue, EXCHANGE, IGNITION_REQUEST);
+            subscription.basicConsume(queue, true, (consumerTag, request) -> {
                 sleep(delay);
-                channel.basicPublish(EXCHANGE, IGNITION_RESPONSE, properties, body.getBytes(UTF_8));
+                subscription.basicPublish(EXCHANGE, IGNITION_RESPONSE, properties, body.getBytes(UTF_8));
             }, consumerTag -> {
             });
         } catch (IOException e) {
