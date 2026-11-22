@@ -5,11 +5,15 @@ import io.cucumber.java.en.Given;
 import pl.es8it.mas.autotests.diagnostics.client.VehicleSimulator;
 import pl.es8it.mas.contract.vehicle.VehicleMessageTypes;
 import pl.es8it.mas.contract.vehicle.dto.IgnitionStatusDTO;
+import pl.es8it.mas.contract.vehicle.dto.VehicleErrorDTO;
 import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionDTO;
 
 import static pl.es8it.mas.autotests.common.mapper.JsonMapper.toJson;
 
 public class VehicleSteps {
+
+    private static final String VEHICLE_INTERNAL_ERROR_CODE = "VEHERR-0001T";
+    private static final String VEHICLE_INTERNAL_ERROR_MESSAGE = "Vehicle software error";
 
     private final VehicleSimulator vehicleSimulator;
 
@@ -31,7 +35,10 @@ public class VehicleSteps {
 
     @Given("the vehicle reports an internal error")
     public void theVehicleReportsAnInternalError() {
-        throw new PendingException("Pending implementation");
+        var error = new VehicleErrorDTO();
+        error.setErrorCode(VEHICLE_INTERNAL_ERROR_CODE);
+        error.setErrorMessage(VEHICLE_INTERNAL_ERROR_MESSAGE);
+        vehicleSimulator.respondToIgnitionRequests(VehicleMessageTypes.ERROR, toJson(error));
     }
 
     @Given("the vehicle takes too long to respond")
