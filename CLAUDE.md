@@ -13,6 +13,7 @@ Automated E2E tests for the MAS application.
 - PicoContainer
 - REST Assured
 - WireMock
+- RabbitMQ
 - Awaitility
 - AssertJ
 - Jackson

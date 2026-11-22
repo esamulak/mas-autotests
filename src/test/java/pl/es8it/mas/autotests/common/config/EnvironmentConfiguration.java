@@ -4,8 +4,10 @@ public final class EnvironmentConfiguration {
 
     public enum Variable {
         DIAGNOSTICS_SERVICE_URL,
-        VEHICLE_SIMULATOR_HOST,
-        VEHICLE_SIMULATOR_PORT
+        RABBITMQ_HOST,
+        RABBITMQ_PORT,
+        RABBITMQ_USERNAME,
+        RABBITMQ_PASSWORD
     }
 
     private EnvironmentConfiguration() {

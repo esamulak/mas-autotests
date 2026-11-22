@@ -27,6 +27,7 @@ dependencies {
     testImplementation 'io.cucumber:cucumber-junit-platform-engine'
 
     testImplementation 'org.wiremock:wiremock-standalone:3.13.1'
+    testImplementation 'com.rabbitmq:amqp-client:5.38.0'
     testImplementation 'io.rest-assured:rest-assured:6.3.0'
     testImplementation 'org.awaitility:awaitility:4.3.0'
 
