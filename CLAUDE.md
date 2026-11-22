@@ -40,6 +40,7 @@ src/test/java/pl/es8it/mas/autotests/
 - Do not hard-code values that a contract or configuration provides.
 - Keep shared code in `common`, domain code in its domain package.
 - Prefer the simplest solution that works.
+- Never remove requirements (feature rows, technical properties) or dependencies without asking.
 
 ## Key commands
 
