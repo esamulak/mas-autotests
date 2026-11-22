@@ -8,10 +8,13 @@ import pl.es8it.mas.contract.vehicle.dto.IgnitionStatusDTO;
 import pl.es8it.mas.contract.vehicle.dto.VehicleErrorDTO;
 import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionDTO;
 
+import static pl.es8it.mas.autotests.common.config.TechnicalConfiguration.Property.ENDPOINTS_RESPONSE_TIMEOUT;
+import static pl.es8it.mas.autotests.common.config.TechnicalConfiguration.getDurationInMillis;
 import static pl.es8it.mas.autotests.common.mapper.JsonMapper.toJson;
 
 public class VehicleSteps {
 
+    private static final int TIMEOUT_EXCEEDING_FACTOR = 2;
     private static final String VEHICLE_INTERNAL_ERROR_CODE = "VEHERR-0001T";
     private static final String VEHICLE_INTERNAL_ERROR_MESSAGE = "Vehicle software error";
 
@@ -43,7 +46,10 @@ public class VehicleSteps {
 
     @Given("the vehicle takes too long to respond")
     public void theVehicleTakesTooLongToRespond() {
-        throw new PendingException("Pending implementation");
+        var ignition = new VehicleIgnitionDTO();
+        ignition.setStatus(IgnitionStatusDTO.ON);
+        var delay = getDurationInMillis(ENDPOINTS_RESPONSE_TIMEOUT).multipliedBy(TIMEOUT_EXCEEDING_FACTOR);
+        vehicleSimulator.respondToIgnitionRequestsWithDelay(delay, VehicleMessageTypes.IGNITION, toJson(ignition));
     }
 
     @Given("the vehicle reports an invalid data error")

@@ -7,6 +7,7 @@ import com.rabbitmq.client.ConnectionFactory;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.time.Duration;
 import java.util.concurrent.TimeoutException;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
@@ -50,6 +51,10 @@ public class VehicleSimulator {
     }
 
     public void respondToIgnitionRequests(String type, String body) {
+        respondToIgnitionRequestsWithDelay(Duration.ZERO, type, body);
+    }
+
+    public void respondToIgnitionRequestsWithDelay(Duration delay, String type, String body) {
         var properties = new AMQP.BasicProperties.Builder()
                 .type(type)
                 .build();
@@ -57,8 +62,10 @@ public class VehicleSimulator {
             channel = connection.createChannel();
             var queue = channel.queueDeclare().getQueue();
             channel.queueBind(queue, EXCHANGE, IGNITION_REQUEST);
-            channel.basicConsume(queue, true, (consumerTag, request) ->
-                    channel.basicPublish(EXCHANGE, IGNITION_RESPONSE, properties, body.getBytes(UTF_8)), consumerTag -> {
+            channel.basicConsume(queue, true, (consumerTag, request) -> {
+                sleep(delay);
+                channel.basicPublish(EXCHANGE, IGNITION_RESPONSE, properties, body.getBytes(UTF_8));
+            }, consumerTag -> {
             });
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -77,6 +84,15 @@ public class VehicleSimulator {
             throw new IllegalStateException(e);
         } finally {
             channel = null;
+        }
+    }
+
+    private static void sleep(Duration delay) {
+        try {
+            Thread.sleep(delay);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(e);
         }
     }
 }
