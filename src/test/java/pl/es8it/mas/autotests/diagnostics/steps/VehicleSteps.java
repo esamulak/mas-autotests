@@ -1,6 +1,5 @@
 package pl.es8it.mas.autotests.diagnostics.steps;
 
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Given;
 import pl.es8it.mas.autotests.diagnostics.client.VehicleSimulator;
 import pl.es8it.mas.contract.vehicle.VehicleMessageTypes;
@@ -54,6 +53,6 @@ public class VehicleSteps {
 
     @Given("the vehicle reports an invalid data error")
     public void theVehicleReportsAnInvalidDataError() {
-        throw new PendingException("Pending implementation");
+        vehicleSimulator.respondToIgnitionRequests(VehicleMessageTypes.IGNITION, toJson(new VehicleIgnitionDTO()));
     }
 }
