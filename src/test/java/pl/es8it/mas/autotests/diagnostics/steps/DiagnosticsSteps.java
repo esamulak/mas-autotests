@@ -22,7 +22,7 @@ public class DiagnosticsSteps {
 
     @When("the ignition status is requested")
     public void theIgnitionStatusIsRequested() {
-        scenarioContext.setResponse(diagnosticsClient.getIgnition());
+        scenarioContext.setResponse(diagnosticsClient.getIgnitionStatus());
     }
 
     @Then("the ignition details are returned")
