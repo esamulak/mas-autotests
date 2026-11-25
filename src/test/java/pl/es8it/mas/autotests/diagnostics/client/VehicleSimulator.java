@@ -5,8 +5,8 @@ import com.rabbitmq.client.Channel;
 import com.rabbitmq.client.Connection;
 import com.rabbitmq.client.ConnectionFactory;
 import pl.es8it.mas.contract.vehicle.VehicleMessageTypes;
-import pl.es8it.mas.contract.vehicle.dto.VehicleErrorDTO;
-import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionDTO;
+import pl.es8it.mas.contract.vehicle.dto.VehicleErrorResponseDTO;
+import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionResponseDTO;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -54,15 +54,15 @@ public class VehicleSimulator {
         }
     }
 
-    public void reportIgnition(VehicleIgnitionDTO ignition) {
+    public void reportIgnition(VehicleIgnitionResponseDTO ignition) {
         reportIgnitionWithDelay(Duration.ZERO, ignition);
     }
 
-    public void reportIgnitionWithDelay(Duration delay, VehicleIgnitionDTO ignition) {
+    public void reportIgnitionWithDelay(Duration delay, VehicleIgnitionResponseDTO ignition) {
         setIgnitionResponse(delay, VehicleMessageTypes.IGNITION, toJson(ignition));
     }
 
-    public void reportError(VehicleErrorDTO error) {
+    public void reportError(VehicleErrorResponseDTO error) {
         setIgnitionResponse(Duration.ZERO, VehicleMessageTypes.ERROR, toJson(error));
     }
 

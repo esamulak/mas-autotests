@@ -3,8 +3,8 @@ package pl.es8it.mas.autotests.diagnostics.steps;
 import io.cucumber.java.en.Given;
 import pl.es8it.mas.autotests.diagnostics.client.VehicleSimulator;
 import pl.es8it.mas.contract.vehicle.dto.IgnitionStatusDTO;
-import pl.es8it.mas.contract.vehicle.dto.VehicleErrorDTO;
-import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionDTO;
+import pl.es8it.mas.contract.vehicle.dto.VehicleErrorResponseDTO;
+import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionResponseDTO;
 
 import static pl.es8it.mas.autotests.common.config.TechnicalConfiguration.Property.ENDPOINTS_RESPONSE_TIMEOUT;
 import static pl.es8it.mas.autotests.common.config.TechnicalConfiguration.getDurationInMillis;
@@ -23,7 +23,7 @@ public class VehicleSteps {
 
     @Given("the vehicle reports the ignition {}")
     public void theVehicleReportsTheIgnition(IgnitionStatusDTO status) {
-        var ignition = new VehicleIgnitionDTO();
+        var ignition = new VehicleIgnitionResponseDTO();
         ignition.setStatus(status);
         vehicleSimulator.reportIgnition(ignition);
     }
@@ -35,7 +35,7 @@ public class VehicleSteps {
 
     @Given("the vehicle reports an internal error")
     public void theVehicleReportsAnInternalError() {
-        var error = new VehicleErrorDTO();
+        var error = new VehicleErrorResponseDTO();
         error.setErrorCode(VEHICLE_INTERNAL_ERROR_CODE);
         error.setErrorMessage(VEHICLE_INTERNAL_ERROR_MESSAGE);
         vehicleSimulator.reportError(error);
@@ -43,7 +43,7 @@ public class VehicleSteps {
 
     @Given("the vehicle takes too long to respond")
     public void theVehicleTakesTooLongToRespond() {
-        var ignition = new VehicleIgnitionDTO();
+        var ignition = new VehicleIgnitionResponseDTO();
         ignition.setStatus(IgnitionStatusDTO.ON);
         var delay = getDurationInMillis(ENDPOINTS_RESPONSE_TIMEOUT).multipliedBy(TIMEOUT_EXCEEDING_FACTOR);
         vehicleSimulator.reportIgnitionWithDelay(delay, ignition);
@@ -51,6 +51,6 @@ public class VehicleSteps {
 
     @Given("the vehicle reports an invalid data error")
     public void theVehicleReportsAnInvalidDataError() {
-        vehicleSimulator.reportIgnition(new VehicleIgnitionDTO());
+        vehicleSimulator.reportIgnition(new VehicleIgnitionResponseDTO());
     }
 }
