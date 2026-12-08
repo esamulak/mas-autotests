@@ -21,10 +21,8 @@ Automated E2E tests for the MAS application.
 ## Project structure
 
 ```
-docs/                                         # business requirements
 src/test/resources/requirements/
-├── functional/<domain>/                      # feature files per domain
-└── technical/                                # technical requirements
+└── functional/<domain>/                      # feature files per domain
 src/test/java/pl/es8it/mas/autotests/
 ├── common/                                   # code shared by all domains
 └── <domain>/                                 # steps, hooks, client, config, context of a domain
@@ -52,16 +50,16 @@ src/test/java/pl/es8it/mas/autotests/
 
 Stop only where a step says so; otherwise continue automatically.
 
-1. Update the requirements in `docs/`.
-2. Propose commit; after approval, run steps 3–5 automatically.
-3. Mirror each `docs/` domain as a one-word folder in `functional/`.
-4. Add a feature file per user story; avoid near-duplicate steps.
-5. Propose amending step 2 commit; after approval, ask to continue.
+1. Ask for the requirement ID (e.g. `US-0001`)
+2. Read that requirement from `functional/requirements.md`
+3. Mirror its functional requirements domain as a one-word folder in `functional/`.
+4. Add a feature file for the user story; avoid near-duplicate steps.
+5. Propose commit; after approval, ask to continue.
 6. Ensure a Suite in `pl.es8it.mas.autotests` runs all features.
 7. Stub steps with `PendingException("Pending implementation")`, otherwise `// TODO: Pending implementation`.
 8. Ensure `./gradlew compileTestJava` passes.
 9. Propose a commit message; after approval, ask to continue.
-10. Implement the next UC from the feature files.
+10. Implement the next UC from the feature file.
 11. Propose commit; after approval, repeat 10 until all UCs done.
 12. Add every repeating pattern to this file.
 

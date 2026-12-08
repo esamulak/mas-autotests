@@ -6,8 +6,7 @@ import pl.es8it.mas.contract.vehicle.dto.IgnitionStatusDTO;
 import pl.es8it.mas.contract.vehicle.dto.VehicleErrorResponseDTO;
 import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionResponseDTO;
 
-import static pl.es8it.mas.autotests.common.config.TechnicalConfiguration.Property.ENDPOINTS_RESPONSE_TIMEOUT;
-import static pl.es8it.mas.autotests.common.config.TechnicalConfiguration.getDurationInMillis;
+import static pl.es8it.mas.autotests.common.config.TechnicalRequirements.getEndpointsResponseTimeout;
 
 public class VehicleSteps {
 
@@ -45,7 +44,7 @@ public class VehicleSteps {
     public void theVehicleTakesTooLongToRespond() {
         var ignition = new VehicleIgnitionResponseDTO();
         ignition.setStatus(IgnitionStatusDTO.ON);
-        var delay = getDurationInMillis(ENDPOINTS_RESPONSE_TIMEOUT).multipliedBy(TIMEOUT_EXCEEDING_FACTOR);
+        var delay = getEndpointsResponseTimeout().multipliedBy(TIMEOUT_EXCEEDING_FACTOR);
         vehicleSimulator.reportIgnitionWithDelay(delay, ignition);
     }
 
