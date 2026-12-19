@@ -1,7 +1,7 @@
 package pl.es8it.mas.autotests.diagnostics.steps;
 
 import io.cucumber.java.en.Given;
-import pl.es8it.mas.autotests.diagnostics.client.VehicleSimulator;
+import pl.es8it.mas.autotests.diagnostics.client.VehicleSimulatorClient;
 import pl.es8it.mas.contract.vehicle.dto.IgnitionStatusDTO;
 import pl.es8it.mas.contract.vehicle.dto.VehicleErrorResponseDTO;
 import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionResponseDTO;
@@ -14,9 +14,9 @@ public class VehicleSteps {
     private static final String VEHICLE_INTERNAL_ERROR_CODE = "VEHERR-0001T";
     private static final String VEHICLE_INTERNAL_ERROR_MESSAGE = "Vehicle software error";
 
-    private final VehicleSimulator vehicleSimulator;
+    private final VehicleSimulatorClient vehicleSimulator;
 
-    public VehicleSteps(VehicleSimulator vehicleSimulator) {
+    public VehicleSteps(VehicleSimulatorClient vehicleSimulator) {
         this.vehicleSimulator = vehicleSimulator;
     }
 
