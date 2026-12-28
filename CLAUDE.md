@@ -29,36 +29,33 @@ src/test/java/pl/es8it/mas/autotests/
 
 ## Code style
 
-- Write feature files in short, plain business language.
-- Never put technical details or configurable values in feature files.
+- Write feature files in short, plain business language, without technical details or configurable values.
 - Use one step sentence per meaning; one step does one thing.
-- Do not write comments in code, except `// TODO:`.
+- Do not write code comments, except `// TODO:`.
 - Do not concatenate strings with `+`.
 - Do not hard-code values that a contract or configuration provides.
-- Keep shared code in `common`, domain code in its domain package.
 - Prefer the simplest solution that works.
 - Never remove requirements (feature rows, technical properties) or dependencies without asking.
 
 ## Key commands
 
-```bash
-./gradlew build
-```
+- Build and test: `./gradlew build`
+- Compile only: `./gradlew compileTestJava`
 
 ## Workflow
 
 Stop only where a step says so; otherwise continue automatically.
 
-1. Ask for the requirement ID (e.g. `US-0001`)
-2. Read that requirement from `requirements/business-requirements.md`
-3. Add a feature file for the user story in `features/`; avoid near-duplicate steps.
-4. Propose commit; after approval, ask to continue.
+1. Ask for the requirement ID (e.g. `US-0001`).
+2. Read it from `requirements/business-requirements.md`.
+3. Add its feature file; avoid near-duplicate steps.
+4. Propose a commit; after approval, ask to continue.
 5. Ensure a Suite in `pl.es8it.mas.autotests` runs all features.
 6. Stub steps with `PendingException("Pending implementation")`, otherwise `// TODO: Pending implementation`.
-7. Ensure `./gradlew compileTestJava` passes.
-8. Propose a commit message; after approval, ask to continue.
+7. Ensure the code compiles.
+8. Propose a commit; after approval, ask to continue.
 9. Implement the next UC from the feature file.
-10. Propose commit; after approval, repeat 9 until all UCs done.
+10. Propose a commit; after approval, repeat from 9 until all UCs are done.
 11. Add every repeating pattern to this file.
 
 ## Git
