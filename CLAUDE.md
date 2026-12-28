@@ -50,7 +50,7 @@ src/test/java/pl/es8it/mas/autotests/
 Stop only where a step says so; otherwise continue automatically.
 
 1. Ask for the requirement ID (e.g. `US-0001`)
-2. Read that requirement from `functional/requirements.md`
+2. Read that requirement from `requirements/business-requirements.md`
 3. Add a feature file for the user story in `features/`; avoid near-duplicate steps.
 4. Propose commit; after approval, ask to continue.
 5. Ensure a Suite in `pl.es8it.mas.autotests` runs all features.

@@ -10,26 +10,26 @@ import java.time.Duration;
 
 public final class TechnicalRequirements {
 
-    private static final String REQUIREMENTS_FILE = "technical/requirements.yaml";
+    private static final String REQUIREMENTS_FILE = "requirements/technical-requirements.yaml";
     private static final JsonNode REQUIREMENTS = load();
 
     private TechnicalRequirements() {
     }
 
     public static Duration getEndpointsResponseTimeout() {
-        return Duration.ofMillis(get("mas.endpoints.response-timeout").asLong());
+        return Duration.ofMillis(get("mas.requirements.performance.endpoints.response-timeout").asLong());
     }
 
     public static String getEndpointsResponseErrorCodePattern() {
-        return get("mas.endpoints.response-error.error-code-pattern").asText();
+        return get("mas.requirements.conventions.endpoints.response-error.error-code-pattern").asText();
     }
 
     public static Duration getServicesReadinessTimeout() {
-        return Duration.ofMillis(get("mas.services.readiness.timeout").asLong());
+        return Duration.ofMillis(get("mas.requirements.performance.services.readiness.timeout").asLong());
     }
 
     public static Duration getServicesReadinessPollInterval() {
-        return Duration.ofMillis(get("mas.services.readiness.poll-interval").asLong());
+        return Duration.ofMillis(get("mas.requirements.performance.services.readiness.poll-interval").asLong());
     }
 
     private static JsonNode get(String property) {
