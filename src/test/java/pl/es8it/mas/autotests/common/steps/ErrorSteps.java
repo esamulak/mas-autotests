@@ -23,7 +23,7 @@ public class ErrorSteps {
 
         assertThat(response.statusCode())
                 .as("HTTP status, response body: %s", response.asString())
-                .isGreaterThanOrEqualTo(500);
+                .isEqualTo(scenarioContext.getExpectedErrorStatus());
 
         var error = fromJson(response.asString(), ErrorResponseDTO.class);
         assertThat(error.getErrorMessage())
