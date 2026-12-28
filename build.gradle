@@ -41,8 +41,14 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'org.junit.platform:junit-platform-suite'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'org.junit.platform:junit-platform-console'
 }
 
 test {
     useJUnitPlatform()
+}
+
+tasks.register('packageAutotests', Sync) {
+    from sourceSets.test.runtimeClasspath
+    into layout.buildDirectory.dir('autotests')
 }
