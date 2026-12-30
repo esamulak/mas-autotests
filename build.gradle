@@ -14,13 +14,28 @@ java {
 repositories {
     mavenLocal()
     mavenCentral()
+    [
+        'mas-contract'    : ['pl.es8it.mas.contract'],
+        'mas-requirements': ['pl.es8it.mas.requirements']
+    ].each { repository, groups ->
+        maven {
+            url = "https://maven.pkg.github.com/esamulak/${repository}"
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+            content {
+                groups.each { includeGroup it }
+            }
+        }
+    }
 }
 
 dependencies {
-    testImplementation 'pl.es8it.mas.contract:mas-core-api:1.0.0'
-    testImplementation 'pl.es8it.mas.contract:mas-diagnostics-api:1.0.0'
-    testImplementation 'pl.es8it.mas.contract:mas-vehicle-api:1.0.0'
-    testImplementation 'pl.es8it.mas.requirements:mas-requirements:1.0.0'
+    testImplementation 'pl.es8it.mas.contract:mas-core-api:1.0.0-SNAPSHOT'
+    testImplementation 'pl.es8it.mas.contract:mas-diagnostics-api:1.0.0-SNAPSHOT'
+    testImplementation 'pl.es8it.mas.contract:mas-vehicle-api:1.0.0-SNAPSHOT'
+    testImplementation 'pl.es8it.mas.requirements:mas-requirements:1.0.0-SNAPSHOT'
 
     testImplementation platform('io.cucumber:cucumber-bom:7.30.0')
     testImplementation 'io.cucumber:cucumber-java'
